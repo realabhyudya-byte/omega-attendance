@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+}
+</style>
+</head>
+<body>
+
+<script>
+let audio = new Audio("sound.mp3");
+audio.volume = 1.0;
+let played = false;
+
+function playOnce(){
+  if(played) return;
+
+  audio.play().then(()=>{
+    played = true;
+  }).catch(()=>{});
+}
+
+document.addEventListener("touchstart", playOnce, {passive:true});
+document.addEventListener("click", playOnce);
+</script>
+
+</body>
+</html>
